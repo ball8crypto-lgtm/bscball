@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BSC PowerDraw – Static HTML</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: radial-gradient(circle at 20% 20%, #0D0D0D 0%, #000000 100%); }
+  </style>
+</head>
+<body class="text-white antialiased">
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/framer-motion@10.18.0/dist/framer-motion.umd.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useRef, useEffect } = React;
+    const { motion, useAnimation, useInView } = window.framerMotion;
+
+    const FadeInSection = ({ children, delay = 0 }) => {
+      const ref = useRef(null);
+      const inView = useInView(ref, { once: true, margin: '-100px' });
+      const controls = useAnimation();
+      useEffect(() => { if (inView) controls.start({ opacity: 1, y: 0, transition: { duration: 0.8, delay } }); }, [inView, controls, delay]);
+      return (<motion.div ref={ref} initial={{ opacity: 0, y: 50 }} animate={controls}>{children}</motion.div>);
+    };
+
+    function BSCPowerDraw() {
+      const handleBuyTicket = () => alert('Ticket purchased successfully!');
+      const handlePlayNow = () => window.open('https://x.com/PowerballBSC', '_blank');
+      const handleViewResults = () => window.open('https://x.com/PowerballBSC/posts', '_blank');
+
+      return (
+        <motion.div className="min-h-screen font-sans relative overflow-hidden"
+          style={{ background: 'radial-gradient(circle at 20% 20%, #0D0D0D 0%, #000000 100%)' }}
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
+
+          {[...Array(10)].map((_, i) => (
+            <motion.div key={i} className="absolute rounded-full blur-3xl mix-blend-screen"
+              style={{
+                width: `${100 + Math.random() * 200}px`,
+                height: `${100 + Math.random() * 200}px`,
+                background: i % 2 === 0 ? '#F3BA2F55' : '#2BD67B55',
+                top: `${Math.random() * 100}%`, left: `${Math.random() * 100}%`, zIndex: 0 }}
+              animate={{ y: [0, -50, 0], x: [0, 20, 0], rotate: [0, 360], opacity: [0.4, 0.8, 0.4], scale: [1, 1.2, 1] }}
+              transition={{ duration: 20 + i * 2, repeat: Infinity, ease: 'easeInOut' }} />))}
+
+          <motion.header className="sticky top-0 z-50 bg-black/60 backdrop-blur-md border-b border-white/10">
+            <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+              <div className="flex items-center gap-3">
+                <div className="h-9 w-9 bg-[#F3BA2F] rounded-lg flex items-center justify-center text-black font-bold shadow-lg shadow-[#F3BA2F]/30">B</div>
+                <h1 className="font-semibold text-lg tracking-tight text-[#F3BA2F]">BSC PowerDraw</h1>
+              </div>
+              <nav className="hidden md:flex items-center gap-8 text-sm text-white/70">
+                <a href="#hero" className="hover:text-[#F3BA2F]">Home</a>
+                <a href="#how" className="hover:text-[#F3BA2F]">How to Play</a>
+                <a href="#results" className="hover:text-[#F3BA2F]">Results</a>
+                <a href="#stats" className="hover:text-[#F3BA2F]">Stats</a>
+              </nav>
+            </div>
+          </motion.header>
+
+          <section id="hero" className="relative flex flex-col items-center text-center py-32 bg-black/50">
+            <FadeInSection>
+              <motion.h1 className="text-6xl font-extrabold mb-6 bg-gradient-to-r from-[#F3BA2F] to-[#2BD67B] bg-clip-text text-transparent">Win Big on BNB Smart Chain</motion.h1>
+              <p className="text-lg text-white/70 max-w-2xl mx-auto">Join the decentralized PowerDraw built on BSC. Fair draws, instant payouts, and verifiable results.</p>
+              <motion.div className="mt-10 flex gap-5 justify-center">
+                <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={handlePlayNow} className="px-8 py-4 bg-[#F3BA2F] text-black font-bold rounded-xl text-lg">Play Now</motion.button>
+                <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={handleViewResults} className="px-8 py-4 border border-white/20 rounded-xl text-lg">View Results</motion.button>
+              </motion.div>
+            </FadeInSection>
+          </section>
+
+          <FadeInSection delay={0.2}>
+            <section id="jackpot" className="py-20 text-center bg-gradient-to-b from-black/70 to-black/40">
+              <h2 className="text-4xl font-bold mb-6 text-[#F3BA2F] drop-shadow-lg">Current Jackpot</h2>
+              <motion.h3 className="text-[#F3BA2F] text-6xl font-extrabold mb-6" animate={{ scale: [1, 1.05, 1] }} transition={{ repeat: Infinity, duration: 2 }}>$20,000</motion.h3>
+              <motion.button whileHover={{ scale: 1.05, boxShadow: '0 0 20px #2BD67B' }} whileTap={{ scale: 0.95 }} onClick={handleBuyTicket} className="px-10 py-4 bg-[#2BD67B] text-black rounded-xl font-bold text-lg shadow-md hover:shadow-[#2BD67B]/40">Buy Ticket Now</motion.button>
+            </section>
+          </FadeInSection>
+
+          <FadeInSection delay={0.4}>
+            <section id="how" className="py-24 bg-black/70 border-t border-white/10">
+              <div className="max-w-6xl mx-auto text-center">
+                <h2 className="text-4xl font-bold mb-10 text-[#F3BA2F]">How to Play</h2>
+                <div className="grid md:grid-cols-3 gap-10">
+                  {[{step:'1', title:'Pick Numbers', desc:'Select 5 numbers + a BNB Ball.'}, {step:'2', title:'Pay with BNB', desc:'Approve and purchase instantly.'}, {step:'3', title:'Claim Rewards', desc:'If you match, rewards are automatic.'}].map((s, i) => (
+                    <motion.div key={i} className="bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-md hover:scale-105 transition">
+                      <div className="text-5xl font-bold text-[#F3BA2F] mb-4">{s.step}</div>
+                      <h3 className="text-2xl font-semibold mb-3 text-white">{s.title}</h3>
+                      <p className="text-white/70">{s.desc}</p>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </FadeInSection>
+
+          <FadeInSection delay={0.6}>
+            <section id="results" className="py-24 text-center bg-black/60 border-t border-white/10">
+              <h2 className="text-4xl font-bold mb-10 text-[#F3BA2F]">Recent Draw Results</h2>
+              <div className="flex flex-wrap justify-center gap-4">
+                {[12, 21, 33, 37, 42, 9].map((num, i) => (
+                  <motion.div key={i} className={`h-16 w-16 rounded-full flex items-center justify-center text-xl font-bold ${i === 5 ? 'bg-[#2BD67B] text-black' : 'bg-[#F3BA2F] text-black'}`} whileHover={{ scale: 1.15 }}>{num}</motion.div>
+                ))}
+              </div>
+            </section>
+          </FadeInSection>
+
+            <FadeInSection delay={0.8}>
+              <section id="stats" className="py-20 bg-gradient-to-t from-black/80 to-black/60 text-center">
+                <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-10">
+                  {[{label:'Total Players', value:'12,540'}, {label:'Total Prizes Paid', value:'$12.8M'}, {label:'Active Draws', value:'3'}].map((s, i) => (
+                    <motion.div key={i} className="p-8 rounded-2xl bg-white/5 border border-white/10 hover:scale-105 transition">
+                      <h3 className="text-4xl font-bold text-[#F3BA2F] mb-2">{s.value}</h3>
+                      <p className="text-white/70 text-lg">{s.label}</p>
+                    </motion.div>
+                  ))}
+                </div>
+              </section>
+            </FadeInSection>
+
+            <FadeInSection delay={1}>
+              <footer className="py-10 text-center bg-black/80 border-t border-white/10 text-white/60">
+                <p>© 2025 BSC PowerDraw • Built for BNB Smart Chain</p>
+              </footer>
+            </FadeInSection>
+        </motion.div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<BSCPowerDraw />);
+  </script>
+</body>
+</html>
